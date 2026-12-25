@@ -1,115 +1,119 @@
 # GRUB Carousel
 
-## شو يعمل هذا المشروع؟
+**English** | [العربية](README.ar.md)
 
-**GRUB Carousel** يحوّل صفحات HTML والمجلدات وملفات ZIP والصور إلى **بطاقات PNG** تظهر كقائمة إقلاع رسومية داخل **GRUB UEFI**:
+## What does this project do?
 
-- الواجهة عبارة عن تطبيق محلي يفتح في متصفحك، تختار فيه الملفات وتسحبها وتعاين البطاقات وتعدّل عناوينها وترتيبها.
-- لكل بطاقة تختار **هدف إقلاع** يدوياً: توزيعة Linux عبر محمّل EFI الموجود عندها أو UKI، أو Windows Boot Manager، أو مسار EFI مخصص، أو UEFI Firmware Setup، أو Restart، أو Shut Down.
-- أثناء الإقلاع تتنقل بين البطاقات بـ `←`/`→`، وتضغط `Enter` لتنفيذ هدف البطاقة، و`Esc` للرجوع إلى القائمة النصية الاحتياطية، و`q` لإيقاف الجهاز. يوجد مؤقت إقلاع تلقائي للبطاقة الافتراضية (يمكن تعطيله).
-- بعد التوليد يعطيك التطبيق أمرين جاهزين للنسخ:
-  - **تجربة مرة واحدة:** `sudo grub-carousel try <project-id>` — يستخدم UEFI `BootNext` للإقلاع التالي فقط، ويترك الإقلاع الافتراضي كما هو.
-  - **تثبيت دائم:** `sudo grub-carousel install <project-id>` — يجعل GRUB Carousel أول خيار في `BootOrder` مع الحفاظ على المحمّل القديم وكل الملفات والإدخالات الأخرى.
-  - أوامر إدارة إضافية: `sudo grub-carousel status` و `sudo grub-carousel uninstall` (تحذف فقط ما يملكه GRUB Carousel).
-- كل شيء محلي: التطبيق والخادم يعملان على `127.0.0.1` برمز وصول لكل تشغيل، والرندر يتم بـ Chromium محلي. **لا يتغير شيء في النظام** إلا عندما تنفّذ أنت أحد أوامر `sudo` التي تظهر لك.
-- الأوامر لا تعيد تشغيل الجهاز تلقائياً؛ بعد نجاحها تطبع `systemctl reboot` لتشغيله أنت. وإذا كان Secure Boot مفعّلاً والتوقيع غير متاح، يتوقف المثبّت قبل أي تعديل (لا يعطّل Secure Boot ولا يسجّل مفاتيح).
+**GRUB Carousel** turns HTML pages, project folders, ZIP archives and images into **PNG boot cards** shown as a graphical menu inside **GRUB UEFI**:
 
-**الحدود:** x86_64 UEFI فقط (لا Legacy BIOS ولا ARM)؛ مشاريع ويب ثابتة (HTML/CSS/JS/صور/خطوط) بدون تشغيل `npm install` أو dev server تلقائياً؛ لا يفكّك أنظمة التشغيل بل يعمل Chainload لمحمّلاتها/UKI الموجودة. **قبل أول تجربة لإقلاع Windows، جهّز مفتاح استرداد BitLocker.**
+- The builder is a local browser app where you drag and drop files, preview cards, edit titles and reorder cards.
+- For every card you manually choose a **boot target**: a Linux distribution's existing EFI loader or UKI, Windows Boot Manager, a custom ESP-relative EFI path, UEFI Firmware Setup, Restart, or Shut Down. Targets are never assigned automatically.
+- At boot, `←`/`→` navigate cards, `Enter` executes the selected card's target, `Esc` returns to the generated fallback text menu, and `q` powers off. An optional timeout boots the default card automatically (and can be disabled).
+- After generation the app shows two copyable commands:
+  - **Try once:** `sudo grub-carousel try <project-id>` — uses UEFI `BootNext` for the next reboot only and leaves the normal default boot entry unchanged.
+  - **Install permanently:** `sudo grub-carousel install <project-id>` — makes GRUB Carousel the first entry in `BootOrder` while preserving the existing bootloader, its files and all other entries.
+  - Management: `sudo grub-carousel status` and `sudo grub-carousel uninstall` (removes only GRUB Carousel-owned entries and files).
+- Everything is local: the app/server run on `127.0.0.1` with a per-launch access token, and rendering uses a local pinned Chromium. **Nothing on the system changes** until you run one of the generated `sudo` commands.
+- Commands never reboot automatically; successful `try`/`install` output ends with `systemctl reboot`. If Secure Boot is enabled and supported signing is unavailable, the installer stops before modifying anything (it never disables Secure Boot or enrolls keys).
 
-## كيف تشغّله؟
+**Boundaries:** x86_64 UEFI only (no Legacy BIOS or ARM); static web projects (HTML/CSS/JS/images/fonts) without automatic `npm install` or dev servers; GRUB Carousel chainloads existing OS loaders/UKIs and does not reproduce distro boot configurations. **Have your BitLocker recovery key available before the first Windows boot-path test.**
 
-### المتطلبات
+## How do I run it?
 
-- Arch Linux (أو توزيعة مشابهة) بصلاحيات مستخدم عادي.
-- `node` ≥ 20 و `npm`، `python3` مع Pillow، `gcc`/`make`/`bison`/`flex`/`autoconf`، `sfdisk`، `bsdtar`.
-- اتصال إنترنت **مرة واحدة** لتنزيل Playwright/Chromium المثبّتين (وملف GRUB المثبّت موجود أصلاً في `third_party/`).
-- لا تحتاج root للبناء أو التشغيل؛ `sudo` يُستخدم فقط للأوامر التي تعدّل الـ ESP/UEFI.
+### Requirements
 
-### تشغيل سريع من المستودع
+- Arch Linux (or a similar distribution) as a normal user.
+- `node` ≥ 20 and `npm`, `python3` with Pillow, `gcc`/`make`/`bison`/`flex`/`autoconf`, `sfdisk`, `bsdtar`.
+- Internet access **once** to download pinned Playwright/Chromium (the pinned GRUB tarball is already in `third_party/`).
+- No root is needed to build or run the builder; `sudo` is only used for the commands that modify the ESP/UEFI.
+
+### Quick start from the repository
 
 ```bash
 git clone https://github.com/Ammar20102346/grub-carousel.git
 cd grub-carousel
 
-# مرة واحدة: تجهيز Playwright + Chromium تحت .tools/
+# Once: provision pinned Playwright + Chromium under .tools/
 scripts/setup-generator.sh
 
-# بناء حمولة GRUB 2.14 الجاهزة (أول مرة فقط، ثم يعاد استخدامها)
+# Build the prebuilt GRUB 2.14 payload (first time only; then reused)
 scripts/build-boot-entry.sh
 
-# اجعل المشغّل متاحاً على PATH حتى تعمل أوامر sudo المنسوخة من التطبيق
+# Make the launcher reachable on PATH so the app's sudo commands work as copied
 sudo ln -sf "$PWD/grub-carousel" /usr/local/bin/grub-carousel
 
-# افتح المتصفح على التطبيق المحلي
+# Open the local builder in your default browser
 ./grub-carousel
 ```
 
-التطبيق يطبع عنواناً مثل `http://127.0.0.1:<port>/?token=...` ويفتح المتصفح الافتراضي تلقائياً (`--no-open` يمنع الفتح، `--port N` يثبّت المنفذ).
+The app prints a URL like `http://127.0.0.1:<port>/?token=...` and opens your default browser automatically (`--no-open` skips it; `--port N` fixes the port).
 
-### الاستخدام من المتصفح (4 خطوات)
+### Using the browser app (4 steps)
 
-1. **Add cards:** اسحب/اختر ملف HTML مستقل، مجلد مشروع، ملف ZIP، أو صور PNG/JPEG/WebP. توجد بطاقة عربية جاهزة للتجربة في [`examples/my-first-card.html`](examples/my-first-card.html). إذا وُجدت عدة صفحات HTML تختار أيها يصبح بطاقة.
-2. **Arrange & assign:** رتّب البطاقات، عدّل العناوين، اختر البطاقة الافتراضية والمؤقت، واختر **Boot target** لكل بطاقة (لا يُعيَّن تلقائياً).
-3. **Generate:** راجع المقاسات المكتشفة (الأصلية + الاحتياطية) واختر ما يلزم للصور الصغيرة، ثم اضغط **Generate cards** وشاهد التقدّم لكل بطاقة × مقاس والمعاينة التفاعلية.
-4. **Ready:** انسخ أحد الأمرين:
+1. **Add cards:** drag/select a self-contained HTML file, a project folder, a ZIP archive, or PNG/JPEG/WebP images. A ready-to-try Arabic sample card is included at [`examples/my-first-card.html`](examples/my-first-card.html). When several HTML pages exist you choose which ones become cards.
+2. **Arrange & assign:** reorder cards, edit titles, choose the default card and timeout, and choose a **Boot target** for every card (never assigned automatically).
+3. **Generate:** review the detected native resolution + fallback sizes and resolve any image-upscaling choices, then press **Generate cards** and watch per-card × per-profile progress and the interactive preview.
+4. **Ready:** copy one of the commands:
 
 ```bash
-sudo grub-carousel try carousel-xxxxxxxx       # تجربة للإقلاع التالي فقط
-sudo grub-carousel install carousel-xxxxxxxx   # تثبيت دائم كخيار أول
+sudo grub-carousel try carousel-xxxxxxxx       # try once on the next reboot only
+sudo grub-carousel install carousel-xxxxxxxx   # install permanently as the first/default entry
 ```
 
-### حزمة مستقلة (بدون Node أو GRUB على جهاز المستخدم)
+### Standalone package (no Node or GRUB needed on the user's machine)
 
 ```bash
 scripts/build-release.sh
 artifacts/release/grub-carousel-0.3.0-x86_64/grub-carousel
 ```
 
-تُنشئ الحزمة (وملف `.tar.zst` مع `.sha256`) وتحتوي على المشغّل، التطبيق، Node مرفق، Playwright/Chromium المثبّتين، وحمولة `GRUBX64.EFI` الجاهزة للتوقيع، والتراخيص والباتشات و`SHA256SUMS`. المستخدم النهائي لا يحتاج Node أو GCC أو مصادر GRUB، والحزمة تعمل offline بعد نقلها.
+This creates the package (plus a `.tar.zst` and `.sha256`) containing the launcher, app, bundled Node runtime, pinned Playwright/Chromium, the prebuilt unsigned ready-to-sign `GRUBX64.EFI`, patches, licenses and `SHA256SUMS`. End users need no Node, GCC or GRUB sources, and the package runs offline.
 
-### اختبارات للتأكد أن كل شيء يعمل
+### Tests
 
 ```bash
-scripts/run-local-builder-tests.sh   # 13 اختباراً: التطبيق، الواجهة، المثبّت، QEMU، الحزمة
-scripts/run-boot-entry-tests.sh      # 3 اختبارات للحمولة النموذجية
-scripts/run-phase1-tests.sh          # 11 اختباراً للمولّد
-scripts/run-phase0-tests.sh          # 20 اختباراً لوقت تشغيل GRUB
+scripts/run-local-builder-tests.sh   # 13 tests: app, UI, installer, QEMU, packaging, RTL sample
+scripts/run-boot-entry-tests.sh      # 3 tests for the prebuilt payload + sample project
+scripts/run-phase1-tests.sh          # 11 generator tests
+scripts/run-phase0-tests.sh          # 20 GRUB runtime tests
 ```
 
-## كيف يعمل؟
+## How does it work?
 
 ```text
-المتصفح (الواجهة)  ⇄  خادم محلي 127.0.0.1 + token
+Browser UI  ⇄  local server 127.0.0.1 + per-launch token
         │
-        ├─ استيراد HTML/مجلد/ZIP/صور  →  ~/.local/share/grub-carousel/projects/<id>/sources/
-        │     (فحص مسارات آمن، حماية ZIP من traversal/symlinks/bombs، تحليل اعتماديات HTML)
+        ├─ import HTML/folder/ZIP/images  →  ~/.local/share/grub-carousel/projects/<id>/sources/
+        │     (safe path validation, ZIP traversal/symlink/bomb protection, HTML dependency analysis)
         │
-        ├─ Step 2  →  project.json (بطاقات، ترتيب، أهداف إقلاع يدوية، مقاسات، إعدادات)
+        ├─ Step 2  →  project.json (cards, order, manual boot targets, profiles, settings)
         │
-        ├─ Step 3  →  مولّد المشروع (generator/lib)
-        │     • مقاسات العرض من DRM/EDID (أو معلومات المتصفح كاحتياط) + مقاسات احتياطية
-        │     • كل صفحة HTML تُرسم مستقلة لكل مقاس عبر Playwright/Chromium في سياق معزول
-        │     • الصور تُركّب contain بدون تمديد/قص (خلفية محايدة أو ضبابية) مع منع التكبير الصامت
-        │     • التحقق من PNG: أبعاد مضبوطة، 8-bit RGB، non-interlaced
-        │     • ينتج GRUBX64.EFI (منسوخ من القالب الجاهز) + bundle/<profile>/manifest.txt + PNGs
-        │       + grub.cfg و original.cfg مولّدين من قوالب ثابتة + build-info.json ببصمات SHA-256
+        ├─ Step 3  →  project compiler (generator/lib)
+        │     • display profiles from DRM/EDID (browser hint only as fallback) + deduplicated fallbacks
+        │     • each HTML page rendered independently per profile via Playwright/Chromium in an isolated context
+        │     • images composed with object-fit: contain (never stretched/cropped; neutral or blurred background)
+        │       and never silently upscaled
+        │     • PNG validation: exact size, 8-bit RGB, non-interlaced
+        │     • outputs GRUBX64.EFI (copied from the prebuilt template) + bundle/<profile>/manifest.txt + PNGs
+        │       + generated grub.cfg / original.cfg from fixed templates + build-info.json SHA-256 checksums
         │
         └─ Step 4  →  try/install
-              scripts/install-boot-entry.sh (كـ root):
-                التحقق من الحمولة والبصمات → إيجاد ESP → فحص Secure Boot والتوقيع → staging ونسخة احتياطية
-                → توقيع GRUBX64.EFI (sbctl/sbsign) → إنشاء إدخال UEFI → تحديث BootOrder/BootNext
-                → حذف الإدخالات القديمة → commit؛ وأي فشل يعيد كل شيء عبر journal + rollback
+              scripts/install-boot-entry.sh (as root):
+                validate payload + checksums → locate ESP → Secure Boot/signing preflight → staging + backup
+                → sign GRUBX64.EFI (sbctl/sbsign) → create UEFI entry → update BootOrder/BootNext
+                → delete stale entries → commit; any failure restores everything via journal + rollback
 ```
 
-- **GRUB runtime (`src/grub/carousel.c`):** وحدة GRUB 2.14 (`x86_64-efi`) تعرض PNG ملء الشاشة، تنتقل بين البطاقات، تنفّذ هدف البطاقة عبر `entry:<id>` أو `fwsetup` أو `shutdown`، وتعيد القائمة النصية عند `Esc` أو أي فشل.
-- **توليد القائمة:** `original.cfg` يحتوي إدخالاً ثابتاً لكل هدف EFI: يبحث أولاً عن القسم بـ UUID ثم بـ `search --file`، ثم `chainloader`؛ وإذا كان الملف مفقوداً يطبع رسالة واضحة ويعود للقائمة. Secure Boot يبقى يتحقق من صور الإقلاع المتسلسلة.
-- **الحمولة (`scripts/build-boot-entry.sh`):** تُبنى مرة واحدة في خط الإصدار من GRUB 2.14 المثبّت مع تعديلين موثّقين في `artifacts/payload/patches/`؛ التطبيق ينسخ `GRUBX64.EFI` فقط ولا يبني GRUB.
-- **المثبّت (try/install):** `try` يضيف الإدخال في نهاية `BootOrder` ويضبط `BootNext` (يتوقف إذا كان هناك `BootNext` آخر مثبت)؛ `install` يضع الإدخال أولاً ويحافظ على ترتيب البقية؛ `uninstall` يحذف فقط إدخالات وملفات GRUB Carousel. كل ذلك مع staging وجورنال وrollback.
-- **التخزين:** المشاريع في `~/.local/share/grub-carousel/projects/<id>/` (`project.json`، `sources/`، `thumbs/`، `payload/`). الصور المعروضة في المتصفح هي PNG مولّدة فقط؛ لا يُحقن HTML المستورد داخل صفحة التطبيق.
+- **GRUB runtime (`src/grub/carousel.c`):** a GRUB 2.14 (`x86_64-efi`) module that displays full-screen PNG cards, navigates with arrows, executes each card's target via `entry:<id>`, `fwsetup` or `shutdown`, and returns to the text fallback menu on `Esc` or any handled failure.
+- **Fallback/target menu:** generated `original.cfg` contains a stable entry per EFI target: locate the partition by recorded filesystem UUID first, then `search --file`, then `chainloader`; a missing file prints a clear diagnostic and returns to the menu. Secure Boot still verifies every chainloaded PE image.
+- **Payload (`scripts/build-boot-entry.sh`):** built once in the release pipeline from pinned GRUB 2.14 with the two documented patches in `artifacts/payload/patches/`; the app only copies `GRUBX64.EFI`, it never builds GRUB.
+- **Installer (`try`/`install`):** `try` appends the entry at the end of `BootOrder` and sets `BootNext` (stops safely if another `BootNext` is already armed); `install` places the entry first and preserves the relative order of everything else; `uninstall` removes only GRUB Carousel-owned entries/files. All modifying operations use staging, a journal and rollback.
+- **Storage:** projects live in `~/.local/share/grub-carousel/projects/<id>/` (`project.json`, `sources/`, `thumbs/`, `payload/`). The browser only displays generated PNGs; imported HTML is never injected into the app page.
 
-التفاصيل الكاملة (نموذج المشروع، الأمان، واجهة المثبّت، الحزم، الاختبارات، وملاحظات العتاد الحقيقي): [`docs/local-builder.md`](docs/local-builder.md).
+Full details (project model, security model, installer semantics, packaging, tests, and real-hardware caveats): [`docs/local-builder.md`](docs/local-builder.md).
 
-## الحالة (Status)
+## Status
+
 
 - **Phase 0 — GRUB feasibility spike:** passed in QEMU + OVMF (`20/20` tests,
   `artifacts/phase0/test-report.txt`). See [`docs/phase0.md`](docs/phase0.md).
