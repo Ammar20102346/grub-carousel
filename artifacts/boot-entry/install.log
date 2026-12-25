@@ -1,0 +1,98 @@
+===== 2026-12-24T12:16:58+03:00 : scripts/install-boot-entry.sh install --boot-next =====
+[boot-entry] ESP: /boot (device /dev/sda5, disk /dev/sda, partition 5)
+[boot-entry] signing with sbctl: /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] signed with sbctl (db key): /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] creating UEFI boot entry 'GRUB Carousel' on /dev/sda partition 5 (loader \EFI\Carousel\GRUBX64.EFI)
+
+[boot-entry] installed payload at /boot/EFI/Carousel
+[boot-entry] created UEFI boot entry Boot0008 'GRUB Carousel' (\EFI\Carousel\GRUBX64.EFI)
+[boot-entry] BootOrder kept intact with 'GRUB Carousel' appended at the end
+BootNext: 0008
+BootCurrent: 0002
+BootOrder: 0002,0003,0004,0001,0005,0006,0008
+Boot0008* GRUB Carousel	HD(5,GPT,f2de2cae-deb9-4208-9106-5f488e02376c,0xddab800,0xee800)/\EFI\Carousel\GRUBX64.EFI
+
+[boot-entry] BootNext is set to Boot0008: the NEXT reboot starts GRUB Carousel once.
+[boot-entry] Reboot when ready: systemctl reboot
+[boot-entry] After testing, remove it with: sudo scripts/install-boot-entry.sh uninstall
+===== 2026-12-24T12:26:31+03:00 : scripts/install-boot-entry.sh install --boot-next =====
+[boot-entry] ESP: /boot (device /dev/sda5, disk /dev/sda, partition 5)
+[boot-entry] signing with sbctl: /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] signed with sbctl (db key): /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] creating UEFI boot entry 'GRUB Carousel' on /dev/sda partition 5 (loader \EFI\Carousel\GRUBX64.EFI)
+
+[boot-entry] installed payload at /boot/EFI/Carousel
+[boot-entry] created UEFI boot entry Boot0001 'GRUB Carousel' (\EFI\Carousel\GRUBX64.EFI)
+[boot-entry] BootOrder kept intact with 'GRUB Carousel' appended at the end
+BootNext: 0001
+BootCurrent: 0002
+BootOrder: 0002,0003,0009,0001
+Boot0001* GRUB Carousel	HD(5,GPT,f2de2cae-deb9-4208-9106-5f488e02376c,0xddab800,0xee800)/\EFI\Carousel\GRUBX64.EFI
+
+[boot-entry] BootNext is set to Boot0001: the NEXT reboot starts GRUB Carousel once.
+[boot-entry] Reboot when ready: systemctl reboot
+[boot-entry] After testing, remove it with: sudo scripts/install-boot-entry.sh uninstall
+===== 2026-12-24T13:02:34+03:00 : scripts/install-boot-entry.sh install --boot-next =====
+[boot-entry] ESP: /boot (device /dev/sda5, disk /dev/sda, partition 5)
+[boot-entry] signing with sbctl: /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] signed with sbctl (db key): /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] creating UEFI boot entry 'GRUB Carousel' on /dev/sda partition 5 (loader \EFI\Carousel\GRUBX64.EFI)
+
+[boot-entry] installed payload at /boot/EFI/Carousel
+[boot-entry] created UEFI boot entry Boot0001 'GRUB Carousel' (\EFI\Carousel\GRUBX64.EFI)
+[boot-entry] BootOrder kept intact with 'GRUB Carousel' appended at the end
+BootNext: 0001
+BootCurrent: 0001
+BootOrder: 0002,0003,0009,0001
+Boot0001* GRUB Carousel	HD(5,GPT,f2de2cae-deb9-4208-9106-5f488e02376c,0xddab800,0xee800)/\EFI\Carousel\GRUBX64.EFI
+
+[boot-entry] BootNext is set to Boot0001: the NEXT reboot starts GRUB Carousel once.
+[boot-entry] Reboot when ready: systemctl reboot
+[boot-entry] After testing, remove it with: sudo scripts/install-boot-entry.sh uninstall
+===== 2026-12-24T13:23:52+03:00 : scripts/install-boot-entry.sh install --boot-next =====
+[boot-entry] ESP: /boot (device /dev/sda5, disk /dev/sda, partition 5)
+[boot-entry] signing with sbctl: /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] signed with sbctl (db key): /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] creating UEFI boot entry 'GRUB Carousel' on /dev/sda partition 5 (loader \EFI\Carousel\GRUBX64.EFI)
+
+[boot-entry] installed payload at /boot/EFI/Carousel
+[boot-entry] created UEFI boot entry Boot0001 'GRUB Carousel' (\EFI\Carousel\GRUBX64.EFI)
+[boot-entry] BootOrder kept intact with 'GRUB Carousel' appended at the end
+BootNext: 0001
+BootCurrent: 0001
+BootOrder: 0002,0003,0009,0001
+Boot0001* GRUB Carousel	HD(5,GPT,f2de2cae-deb9-4208-9106-5f488e02376c,0xddab800,0xee800)/\EFI\Carousel\GRUBX64.EFI
+
+[boot-entry] BootNext is set to Boot0001: the NEXT reboot starts GRUB Carousel once.
+[boot-entry] Reboot when ready: systemctl reboot
+[boot-entry] After testing, remove it with: sudo scripts/install-boot-entry.sh uninstall
+===== 2026-12-24T13:38:23+03:00 : scripts/install-boot-entry.sh install --default =====
+[boot-entry] ESP: /boot (device /dev/sda5, disk /dev/sda, partition 5)
+[boot-entry] signing with sbctl: /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] signed with sbctl (db key): /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] creating UEFI boot entry 'GRUB Carousel' on /dev/sda partition 5 (loader \EFI\Carousel\GRUBX64.EFI)
+
+[boot-entry] installed payload at /boot/EFI/Carousel
+[boot-entry] created UEFI boot entry Boot0001 'GRUB Carousel' (\EFI\Carousel\GRUBX64.EFI)
+[boot-entry] BootOrder set with 'GRUB Carousel' FIRST (default boot entry)
+BootCurrent: 0002
+BootOrder: 0001,0002,0003,0009
+Boot0001* GRUB Carousel	HD(5,GPT,f2de2cae-deb9-4208-9106-5f488e02376c,0xddab800,0xee800)/\EFI\Carousel\GRUBX64.EFI
+
+[boot-entry] Reboot when ready: normal boots now go through 'GRUB Carousel' first.
+[boot-entry] Remove it with: sudo scripts/install-boot-entry.sh uninstall
+===== 2026-12-24T13:53:49+03:00 : scripts/install-boot-entry.sh install --default =====
+[boot-entry] ESP: /boot (device /dev/sda5, disk /dev/sda, partition 5)
+[boot-entry] signing with sbctl: /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] signed with sbctl (db key): /boot/EFI/Carousel/GRUBX64.EFI
+[boot-entry] creating UEFI boot entry 'GRUB Carousel' on /dev/sda partition 5 (loader \EFI\Carousel\GRUBX64.EFI)
+
+[boot-entry] installed payload at /boot/EFI/Carousel
+[boot-entry] created UEFI boot entry Boot0001 'GRUB Carousel' (\EFI\Carousel\GRUBX64.EFI)
+[boot-entry] BootOrder set with 'GRUB Carousel' FIRST (default boot entry)
+BootCurrent: 0001
+BootOrder: 0001,0002,0003,0009,0004,0005,0006
+Boot0001* GRUB Carousel	HD(5,GPT,f2de2cae-deb9-4208-9106-5f488e02376c,0xddab800,0xee800)/\EFI\Carousel\GRUBX64.EFI
+
+[boot-entry] Reboot when ready: normal boots now go through 'GRUB Carousel' first.
+[boot-entry] Remove it with: sudo scripts/install-boot-entry.sh uninstall

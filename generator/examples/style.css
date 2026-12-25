@@ -1,0 +1,575 @@
+/* Shared stylesheet for the example carousel cards.
+ * Every length is expressed in --u, which equals 1px at 2560x1440 and scales
+ * proportionally to the configured viewport (16:9 and 4:3 both work).
+ */
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("fonts/IBMPlexSansArabic-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("fonts/IBMPlexSansArabic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --u: min(0.0390625vw, 0.06944445vh);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+body.theme-arch {
+  --bg: #050b18;
+  --ink: #f5faff;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --accent-rgb: 56, 189, 248;
+  --accent2-rgb: 129, 140, 248;
+}
+
+body.theme-windows {
+  --bg: #03110f;
+  --ink: #f3fffb;
+  --accent: #34d399;
+  --accent-2: #22d3ee;
+  --accent-rgb: 52, 211, 153;
+  --accent2-rgb: 34, 211, 238;
+}
+
+body.theme-bios {
+  --bg: #160708;
+  --ink: #fff8f1;
+  --accent: #fb923c;
+  --accent-2: #f43f5e;
+  --accent-rgb: 251, 146, 60;
+  --accent2-rgb: 244, 63, 94;
+}
+
+/* Ambient light + faint dot grid behind everything. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 6%, rgba(var(--accent-rgb), 0.3), transparent 42%),
+    radial-gradient(circle at 90% 88%, rgba(var(--accent2-rgb), 0.22), transparent 46%),
+    radial-gradient(circle at 74% 12%, rgba(var(--accent-rgb), 0.09), transparent 34%);
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.4px);
+  background-size: calc(34 * var(--u)) calc(34 * var(--u));
+  mask-image: radial-gradient(ellipse at 46% 48%, #000 18%, transparent 78%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: calc(18 * var(--u));
+  padding: calc(40 * var(--u)) calc(64 * var(--u)) calc(30 * var(--u));
+}
+
+/* ------------------------------------------------------------------ top */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(24 * var(--u));
+  flex: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+}
+
+.brand-mark {
+  width: calc(46 * var(--u));
+  height: calc(46 * var(--u));
+  display: grid;
+  place-items: center;
+  border-radius: calc(14 * var(--u));
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #04101c;
+  box-shadow: 0 calc(8 * var(--u)) calc(28 * var(--u)) rgba(var(--accent-rgb), 0.32);
+}
+
+.brand-mark svg {
+  width: 60%;
+  height: 60%;
+}
+
+.brand-name {
+  font-size: calc(26 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.brand-name b {
+  color: #fff;
+  font-weight: 700;
+}
+
+.top-meta {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: calc(10 * var(--u)) calc(20 * var(--u));
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.045);
+  font-size: calc(22 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.76);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chip .dim {
+  opacity: 0.45;
+}
+
+.chip .pos-current {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------------- hero */
+
+.hero {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  align-items: center;
+  gap: calc(36 * var(--u));
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(22 * var(--u));
+  padding-left: calc(14 * var(--u));
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  font-size: calc(23 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.eyebrow .dot {
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 calc(22 * var(--u)) var(--accent);
+}
+
+.badge {
+  display: none;
+  align-items: center;
+  padding: calc(5 * var(--u)) calc(16 * var(--u));
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.16);
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  color: var(--accent);
+  font-size: calc(19 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+body.is-default .badge {
+  display: inline-flex;
+}
+
+.icon-tile {
+  width: calc(144 * var(--u));
+  height: calc(144 * var(--u));
+  display: grid;
+  place-items: center;
+  border-radius: calc(38 * var(--u));
+  background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.24), rgba(var(--accent2-rgb), 0.1));
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  box-shadow:
+    0 0 calc(70 * var(--u)) rgba(var(--accent-rgb), 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.icon-tile svg {
+  width: 60%;
+  height: 60%;
+  color: var(--accent);
+  filter: drop-shadow(0 0 calc(16 * var(--u)) rgba(var(--accent-rgb), 0.5));
+}
+
+.title {
+  margin: 0;
+  font-size: calc(168 * var(--u));
+  line-height: 0.96;
+  letter-spacing: -0.038em;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.title .accent {
+  background: linear-gradient(110deg, var(--accent) 10%, var(--accent-2) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: calc(43 * var(--u));
+  line-height: 1.35;
+  font-weight: 500;
+  color: rgba(240, 247, 255, 0.82);
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(16 * var(--u)) calc(24 * var(--u));
+  margin-top: calc(4 * var(--u));
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  padding: calc(18 * var(--u)) calc(30 * var(--u));
+  border-radius: calc(22 * var(--u));
+  background: linear-gradient(110deg, var(--accent), var(--accent-2));
+  color: #04121c;
+  font-size: calc(30 * var(--u));
+  font-weight: 700;
+  box-shadow: 0 calc(16 * var(--u)) calc(52 * var(--u)) rgba(var(--accent-rgb), 0.28);
+  white-space: nowrap;
+}
+
+.hint {
+  font-size: calc(26 * var(--u));
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-size: 0.82em;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.3em 0.62em;
+  border-radius: 0.42em;
+  background: rgba(5, 12, 22, 0.72);
+  color: #f2f8ff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  letter-spacing: 0.02em;
+}
+
+.cta kbd {
+  background: rgba(4, 14, 24, 0.85);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+/* Hero artwork: concentric rings + large emblem. */
+.hero-art {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hero-art::before {
+  content: "";
+  position: absolute;
+  width: calc(800 * var(--u));
+  height: calc(800 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.22), transparent 66%);
+  filter: blur(calc(12 * var(--u)));
+}
+
+.art-ring {
+  position: relative;
+  width: calc(610 * var(--u));
+  height: calc(610 * var(--u));
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: calc(2 * var(--u)) solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(circle at 32% 26%, rgba(var(--accent-rgb), 0.26), transparent 54%),
+    radial-gradient(circle at 70% 78%, rgba(var(--accent2-rgb), 0.22), transparent 58%),
+    rgba(255, 255, 255, 0.018);
+  box-shadow:
+    0 0 calc(120 * var(--u)) rgba(var(--accent-rgb), 0.16),
+    inset 0 0 calc(90 * var(--u)) rgba(255, 255, 255, 0.035);
+}
+
+.art-ring::before {
+  content: "";
+  position: absolute;
+  inset: calc(-38 * var(--u));
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.art-ring::after {
+  content: "";
+  position: absolute;
+  inset: calc(56 * var(--u));
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
+}
+
+.big-emblem {
+  position: relative;
+  z-index: 1;
+  width: 45%;
+  height: 45%;
+  color: var(--accent);
+  filter: drop-shadow(0 0 calc(42 * var(--u)) rgba(var(--accent-rgb), 0.5));
+}
+
+/* Saturn-like orbit accent on the ring. */
+.orbit-dot {
+  position: absolute;
+  top: 11%;
+  right: 14%;
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    0 0 calc(28 * var(--u)) var(--accent),
+    0 0 calc(80 * var(--u)) rgba(var(--accent-rgb), 0.5);
+}
+
+/* --------------------------------------------------------------- footer */
+
+.footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+}
+
+.neighbors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(28 * var(--u));
+}
+
+.neighbor {
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+  width: fit-content;
+  max-width: 100%;
+  padding: calc(14 * var(--u)) calc(24 * var(--u));
+  border-radius: calc(26 * var(--u));
+  background: rgba(7, 14, 26, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.neighbor-left {
+  justify-self: start;
+}
+
+.neighbor-right {
+  justify-self: end;
+}
+
+.neighbor-arrow {
+  flex: none;
+  width: calc(52 * var(--u));
+  height: calc(52 * var(--u));
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.14);
+  border: 1px solid rgba(var(--accent-rgb), 0.38);
+  color: var(--accent);
+  font-size: calc(28 * var(--u));
+  line-height: 1;
+}
+
+.neighbor-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.neighbor-right .neighbor-text {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.neighbor-kicker {
+  font-size: calc(20 * var(--u));
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.neighbor-name {
+  max-width: calc(560 * var(--u));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(32 * var(--u));
+  font-weight: 600;
+  color: #fff;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+
+.dot-pill {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.dot-pill.active {
+  width: calc(42 * var(--u));
+  background: var(--accent);
+  box-shadow: 0 0 calc(16 * var(--u)) rgba(var(--accent-rgb), 0.55);
+}
+
+.keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: calc(10 * var(--u)) calc(36 * var(--u));
+  padding-top: calc(14 * var(--u));
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: calc(23 * var(--u));
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.keys > span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  white-space: nowrap;
+}
+
+.keys kbd {
+  font-size: calc(19 * var(--u));
+  padding: calc(7 * var(--u)) calc(13 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+/* The 4:3 fallback (1024x768) has plenty of vertical room, so scale type and
+   spacing by width/2048 instead of width/2560 to keep labels readable. */
+@media (max-aspect-ratio: 3/2) {
+  :root {
+    --u: min(0.048828125vw, 0.06944445vh);
+  }
+  .shell {
+    padding-left: calc(52 * var(--u));
+    padding-right: calc(52 * var(--u));
+  }
+  .hero {
+    gap: calc(20 * var(--u));
+    grid-template-columns: minmax(0, 1.34fr) minmax(0, 0.66fr);
+  }
+  .title {
+    font-size: calc(172 * var(--u));
+  }
+  .art-ring {
+    width: calc(560 * var(--u));
+    height: calc(560 * var(--u));
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "grub-carousel-payload",
+  "version": "0.3.0",
+  "grubVersion": "2.14",
+  "grubTarballSha256": "bc8d3c73535b8838d8c8e2654d73edc4e6ae8c8acdb45d5df5dc9a1547446d43",
+  "target": "x86_64-efi",
+  "builtAt": "2026-12-25T07:42:49Z",
+  "bytes": 819200,
+  "efiSha256": "0ddfc25fb797110e32b31555e9c31544929dc404d42d3e08563d3c196bcc002a",
+  "modules": "normal configfile part_gpt part_msdos fat ntfs ext2 search search_fs_file search_fs_uuid search_label chain boot halt reboot efifwsetup test echo sleep png bitmap efi_gop carousel terminal extcmd gettext",
+  "patches": [
+    "patches/0001-disable-signed-image-lockdown-verifiers.patch",
+    "patches/0002-gop-direct-framebuffer-presentation.patch"
+  ],
+  "secureBoot": {
+    "signed": false,
+    "note": "Unsigned, ready-to-sign standalone GRUB image. The installer signs GRUBX64.EFI with the existing sbctl db key (or sbsign). Firmware still verifies every chainloaded PE image."
+  },
+  "sourceNotice": "GRUB 2.14 (GPLv3+) plus the two patches in patches/. Corresponding source is the pinned upstream release tarball plus those patches."
+}

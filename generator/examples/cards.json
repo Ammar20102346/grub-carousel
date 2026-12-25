@@ -1,0 +1,34 @@
+{
+  "bundle_path": "/boot/grub/carousel",
+  "default": "arch",
+  "timeout": 0,
+  "wait_ms": 0,
+  "profiles": [
+    [2560, 1440],
+    [1920, 1080],
+    [1024, 768]
+  ],
+  "cards": [
+    {
+      "id": "bios",
+      "title": "UEFI Firmware",
+      "subtitle": "BIOS setup",
+      "action": "fwsetup",
+      "page": "pages/bios.html"
+    },
+    {
+      "id": "windows",
+      "title": "Windows",
+      "subtitle": "Windows Boot Manager",
+      "action": "entry:windows-test",
+      "page": "pages/windows.html"
+    },
+    {
+      "id": "arch",
+      "title": "Arch Linux",
+      "subtitle": "Default Arch boot entry",
+      "action": "entry:arch-default",
+      "page": "pages/arch.html"
+    }
+  ]
+}

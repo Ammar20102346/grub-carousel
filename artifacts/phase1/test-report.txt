@@ -1,0 +1,14 @@
+[generator] Playwright/Chromium headless shell already provisioned in /home/ammar/Projects/grub-carousel/.tools
+PASS shot_arbitrary_html_multi_size (0.9s)
+PASS window_metadata_and_field_binding (0.6s)
+PASS readiness_fonts_arabic_and_wait_ms (1.3s)
+PASS bundle_examples_all_profiles (5.2s)
+PASS deterministic_render (1.1s)
+PASS per_profile_pages_and_cleanup (1.0s)
+PASS local_http_dev_server (0.8s)
+PASS blocked_external_request (0.4s)
+PASS png_normalization_fallback (0.1s)
+PASS config_and_cli_validation (0.4s)
+PASS qemu_displays_generated_bundle (13.6s)
+
+11/11 tests passed in 25.3s

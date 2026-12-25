@@ -1,0 +1,34 @@
+{
+  "bundle_path": "/EFI/Carousel/bundle",
+  "default": "arch",
+  "timeout": 10,
+  "profiles": [
+    [1280, 720],
+    [2560, 1440],
+    [1920, 1080],
+    [1024, 768]
+  ],
+  "cards": [
+    {
+      "id": "bios",
+      "title": "UEFI Firmware",
+      "subtitle": "BIOS setup",
+      "action": "fwsetup",
+      "page": "../generator/examples/pages/bios.html"
+    },
+    {
+      "id": "windows",
+      "title": "Windows",
+      "subtitle": "Windows Boot Manager",
+      "action": "entry:windows-real",
+      "page": "../generator/examples/pages/windows.html"
+    },
+    {
+      "id": "arch",
+      "title": "Arch Linux",
+      "subtitle": "Default Arch boot entry",
+      "action": "entry:arch-real",
+      "page": "../generator/examples/pages/arch.html"
+    }
+  ]
+}

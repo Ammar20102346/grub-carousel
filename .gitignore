@@ -1,0 +1,22 @@
+# local toolchain downloads / extracted packages
+.tools/
+
+# pinned GRUB source extracted from third_party/grub-2.14.tar.xz
+third_party/grub-2.14/
+
+# GRUB build tree and generated module object
+build/
+
+# per-test QEMU runs/screenshots and generated generator test runs
+artifacts/phase0/runs/
+artifacts/phase1/runs/
+artifacts/boot-entry/runs/
+artifacts/local-builder/runs/
+artifacts/release/
+
+# optional local node_modules if someone runs npm install inside generator/
+generator/node_modules/
+
+# Python caches
+__pycache__/
+*.pyc

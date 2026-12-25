@@ -1,0 +1,4 @@
+OVMF Secure Boot test (test-signed GRUB + test-signed testapp, 2560x1440 card)
+BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+CAROUSEL-TESTAPP-BOOTED

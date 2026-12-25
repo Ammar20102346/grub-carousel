@@ -1,0 +1,26 @@
+[build] compiling carousel module against pinned tree
+[build] carousel: bitmap boot normal video
+[build] module: /home/ammar/Projects/grub-carousel/artifacts/grub/carousel.mod (22480 bytes)
+[build] GRUB build dir: /home/ammar/Projects/grub-carousel/build/grub-2.14
+PASS navigation_esc_and_text_menu (7.4s)
+PASS esc_from_every_card (5.5s)
+PASS arch_entry_action_and_fallback (3.0s)
+PASS windows_chainload_action (3.6s)
+PASS fwsetup_action_ovmf (2.6s)
+PASS shutdown_keys (3.6s)
+PASS shutdown_failure_falls_back (1.8s)
+PASS timeout_executes_default (4.5s)
+PASS timeout_reset_by_navigation (7.2s)
+PASS card_counts_one_two_eight (11.4s)
+PASS display_profile_fallbacks (5.7s)
+PASS display_profile_no_match (2.9s)
+PASS corrupt_default_png_falls_back (1.5s)
+PASS wrong_dimensions_png_falls_back (1.5s)
+PASS malformed_manifest_falls_back (3.5s)
+PASS missing_default_png_falls_back (1.5s)
+PASS missing_neighbor_png_falls_back_without_blank_state (1.8s)
+PASS missing_menu_entry_falls_back (1.8s)
+PASS no_manifest_anywhere_falls_back (1.4s)
+PASS repeated_esc_reentry_cycles (5.8s)
+
+20/20 tests passed in 77.9s

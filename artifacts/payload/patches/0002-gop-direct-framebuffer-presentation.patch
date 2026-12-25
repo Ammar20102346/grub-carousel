@@ -1,0 +1,76 @@
+--- a/grub-core/video/efi_gop.c
++++ b/grub-core/video/efi_gop.c
+@@ -29,6 +29,7 @@
+ #include <grub/efi/efi.h>
+ #include <grub/efi/edid.h>
+ #include <grub/efi/graphics_output.h>
++#include <grub/env.h>
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+@@ -527,6 +528,65 @@
+ {
+   if (framebuffer.offscreen)
+     {
++      /* carousel boot-entry image: write the shadow buffer directly to the
++         linear GOP framebuffer; Blt(BUFFER_TO_VIDEO) is unreliable on some
++         firmware. Fall back to Blt if the framebuffer geometry is unknown. */
++      if (framebuffer.ptr && gop && gop->mode && gop->mode->info
++	  && gop->mode->fb_base && gop->mode->info->pixels_per_scanline)
++	{
++	  grub_uint8_t *src = framebuffer.offscreen;
++	  grub_uint8_t *dst = framebuffer.ptr;
++	  unsigned width = framebuffer.mode_info.width;
++	  unsigned height = framebuffer.mode_info.height;
++	  unsigned src_pitch = width * 4;
++	  unsigned dst_pitch = gop->mode->info->pixels_per_scanline * 4;
++	  unsigned y;
++	  const char *slide = grub_env_get ("carousel_slide_dir");
++
++	  if (slide && (slide[0] == 'r' || slide[0] == 'l') && width > 0)
++	    {
++	      const unsigned band = 128;
++	      unsigned x0, x1, yy;
++
++	      if (slide[0] == 'r')
++		{
++		  /* Next/right: reveal the new frame from the right edge, sweeping
++		     leftwards across the display. */
++		  for (x1 = width; x1 > 0; )
++		    {
++		      x0 = x1 > band ? x1 - band : 0;
++		      for (yy = 0; yy < height; yy++)
++			grub_memcpy (dst + (grub_size_t) yy * dst_pitch
++				       + (grub_size_t) x0 * 4,
++				     src + (grub_size_t) yy * src_pitch
++				       + (grub_size_t) x0 * 4,
++				     (grub_size_t) (x1 - x0) * 4);
++		      x1 = x0;
++		    }
++		}
++	      else
++		{
++		  /* Previous/left: reveal the new frame from the left edge, sweeping
++		     rightwards across the display. */
++		  for (x0 = 0; x0 < width; x0 += band)
++		    {
++		      x1 = x0 + band < width ? x0 + band : width;
++		      for (yy = 0; yy < height; yy++)
++			grub_memcpy (dst + (grub_size_t) yy * dst_pitch
++				       + (grub_size_t) x0 * 4,
++				     src + (grub_size_t) yy * src_pitch
++				       + (grub_size_t) x0 * 4,
++				     (grub_size_t) (x1 - x0) * 4);
++		    }
++		}
++	      return GRUB_ERR_NONE;
++	    }
++
++	  for (y = 0; y < height; y++)
++	    grub_memcpy (dst + (grub_size_t) y * dst_pitch,
++			 src + (grub_size_t) y * src_pitch, src_pitch);
++	  return GRUB_ERR_NONE;
++	}
+       gop->blt (gop, framebuffer.offscreen,
+ 		GRUB_EFI_BLT_BUFFER_TO_VIDEO, 0, 0, 0, 0,
+ 		framebuffer.mode_info.width, framebuffer.mode_info.height,

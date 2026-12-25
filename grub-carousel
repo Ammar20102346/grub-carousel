@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# GRUB Carousel launcher: opens the local browser builder, and dispatches the
+# privileged try/install/status/uninstall commands to the installer backend.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+VERSION="$(cat "$ROOT/VERSION" 2>/dev/null || echo dev)"
+
+NODE_BIN=""
+if [ -x "$ROOT/runtime/bin/node" ]; then
+  NODE_BIN="$ROOT/runtime/bin/node"
+elif [ -x "$ROOT/runtime/node" ]; then
+  NODE_BIN="$ROOT/runtime/node"
+elif command -v node >/dev/null 2>&1; then
+  NODE_BIN="$(command -v node)"
+fi
+
+# Standalone package runtime (bundled pinned Playwright + Chromium).
+if [ -d "$ROOT/runtime/generator/node_modules/playwright" ]; then
+  export CAROUSEL_TOOLS_DIR="${CAROUSEL_TOOLS_DIR:-$ROOT/runtime}"
+fi
+if [ -d "$ROOT/runtime/ms-playwright" ]; then
+  export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$ROOT/runtime/ms-playwright}"
+fi
+if [ -z "${GRUB_CAROUSEL_PAYLOAD_DIR:-}" ] && [ -f "$ROOT/payload/payload.json" ]; then
+  export GRUB_CAROUSEL_PAYLOAD_DIR="$ROOT/payload"
+fi
+
+usage() {
+  cat <<EOF
+GRUB Carousel $VERSION — friendly local builder for GRUB UEFI boot cards
+
+Usage:
+  grub-carousel                  Open the local builder in your default browser
+  grub-carousel app [options]    Same as above (options: --no-open, --port N, --help)
+  sudo grub-carousel try <id>    Try once on the next reboot (UEFI BootNext, default unchanged)
+  sudo grub-carousel install <id> Install permanently as the default boot entry
+  sudo grub-carousel status      Show Secure Boot, payload, boot entries and boot order
+  sudo grub-carousel uninstall   Remove only GRUB Carousel's entry and files
+  grub-carousel version          Print the version
+  grub-carousel help             Show this help
+
+The browser app runs as your normal user and listens only on 127.0.0.1 with a
+per-launch access token. System changes happen only when you run one of the
+generated sudo commands. Commands never reboot automatically; when one
+finishes successfully it prints the reboot command to run when you are ready.
+EOF
+}
+
+cmd="${1:-app}"
+if [ $# -gt 0 ]; then shift; fi
+
+case "$cmd" in
+  app|open|start)
+    if [ -z "$NODE_BIN" ]; then
+      echo "grub-carousel: Node.js was not found. Install Node.js >= 20 or use the standalone package with its bundled runtime." >&2
+      exit 1
+    fi
+    exec "$NODE_BIN" "$ROOT/app/server.mjs" "$@"
+    ;;
+  try|install|uninstall|status)
+    exec "$ROOT/scripts/install-boot-entry.sh" "$cmd" "$@"
+    ;;
+  version|--version|-V)
+    echo "grub-carousel $VERSION"
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  build)
+    # Internal/developer helper: compile a project.json without the browser UI.
+    if [ -z "$NODE_BIN" ]; then
+      echo "grub-carousel: Node.js was not found." >&2
+      exit 1
+    fi
+    exec "$NODE_BIN" "$ROOT/generator/cli.mjs" project "$@"
+    ;;
+  *)
+    echo "grub-carousel: unknown command '$cmd' (try 'grub-carousel help')" >&2
+    exit 2
+    ;;
+esac

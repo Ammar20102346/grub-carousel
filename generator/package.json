@@ -1,0 +1,14 @@
+{
+  "name": "grub-carousel-generator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Render arbitrary HTML/CSS pages into GRUB carousel card bundles",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

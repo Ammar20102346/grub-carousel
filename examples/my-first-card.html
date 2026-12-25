@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقتي الأولى — GRUB Carousel</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --u: min(1vw, 1.7778vh);
+    --accent: #4fd1c5;
+    --accent2: #7aa2ff;
+    --bg1: #07101f;
+    --bg2: #0e1b33;
+    --text: #f0f6ff;
+    --muted: #9db0cc;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #060b14; color: var(--text);
+    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Sans", system-ui, sans-serif;
+  }
+  body {
+    background:
+      radial-gradient(70vw 70vw at 85% 15%, rgba(79,209,197,.20), transparent 60%),
+      radial-gradient(65vw 65vw at 10% 90%, rgba(122,162,255,.22), transparent 62%),
+      linear-gradient(140deg, var(--bg1), var(--bg2));
+  }
+  /* All decorative overflow stays inside a clipped backdrop layer: in RTL
+     pages, elements extending past the left edge otherwise shift Chromium
+     screenshots horizontally and clip the right side of the card. */
+  .bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+  .glow { position: absolute; border-radius: 50%; filter: blur(calc(var(--u)*4)); opacity: .5; }
+  .glow.a { width: 34vw; height: 34vw; background: #2fb8ab; left: -10vw; top: -12vw; }
+  .glow.b { width: 30vw; height: 30vw; background: #4f6bff; right: -8vw; bottom: -12vw; }
+  .grid-lines {
+    position: absolute; inset: 0; opacity: .18;
+    background-image:
+      linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size: calc(var(--u)*5) calc(var(--u)*5);
+    -webkit-mask-image: radial-gradient(80% 80% at 50% 45%, #000 30%, transparent 80%);
+    mask-image: radial-gradient(80% 80% at 50% 45%, #000 30%, transparent 80%);
+  }
+  .card {
+    position: relative; z-index: 1; width: 100vw; height: 100vh;
+    padding: calc(var(--u)*3) calc(var(--u)*5);
+    display: grid; grid-template-rows: auto 1fr auto; gap: calc(var(--u)*1.1);
+  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u)*2); }
+  .brand { display: flex; align-items: center; gap: calc(var(--u)*1.1); font-weight: 700; font-size: calc(var(--u)*1.45); color: var(--muted); }
+  .brand-mark {
+    width: calc(var(--u)*3); height: calc(var(--u)*3); border-radius: calc(var(--u)*.9);
+    display: grid; place-items: center; border: 1px solid rgba(79,209,197,.45);
+    background: rgba(79,209,197,.12); color: var(--accent); font-weight: 800; font-size: calc(var(--u)*1.25);
+  }
+  .badge {
+    font-size: calc(var(--u)*1.15); font-weight: 700;
+    padding: calc(var(--u)*.45) calc(var(--u)*1.2); border-radius: 999px;
+    color: #062420; background: linear-gradient(135deg, #6be7da, #3bb9d6);
+    box-shadow: 0 calc(var(--u)*1) calc(var(--u)*2.5) rgba(59,185,214,.28);
+  }
+  .badge[hidden] { display: none; }
+  main {
+    display: grid; grid-template-columns: 1.35fr .9fr; align-items: center;
+    gap: calc(var(--u)*4); min-height: 0;
+  }
+  main > section { min-width: 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: calc(var(--u)*.7);
+    font-size: calc(var(--u)*1.3); font-weight: 700; color: var(--accent);
+    background: rgba(79,209,197,.1); border: 1px solid rgba(79,209,197,.25);
+    padding: calc(var(--u)*.4) calc(var(--u)*1.1); border-radius: 999px;
+    margin-bottom: calc(var(--u)*.9);
+  }
+  h1 { margin: 0; font-size: calc(var(--u)*6.2); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+  h1 span {
+    display: block;
+    background: linear-gradient(100deg, #ffffff 10%, #9ef1e9 55%, #9fb8ff 95%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub {
+    margin: calc(var(--u)*1) 0 0; max-width: calc(var(--u)*46);
+    color: var(--muted); font-size: calc(var(--u)*1.45); line-height: 1.65;
+  }
+  .chips { display: flex; gap: calc(var(--u)*.7); flex-wrap: wrap; margin-top: calc(var(--u)*1.4); }
+  .chip {
+    display: inline-flex; align-items: center; gap: calc(var(--u)*.6);
+    font-size: calc(var(--u)*1.2); font-weight: 600; color: var(--muted);
+    border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.045);
+    padding: calc(var(--u)*.5) calc(var(--u)*1.05); border-radius: calc(var(--u)*.8);
+  }
+  .chip b, .chip bdi { color: var(--text); font-weight: 700; }
+  .emblem-wrap { display: grid; place-items: center; min-height: 0; }
+  .emblem {
+    position: relative; width: min(30vw, 52vh); aspect-ratio: 1; border-radius: 50%;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.16), rgba(79,209,197,.08) 45%, rgba(8,15,29,.6) 75%);
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 0 calc(var(--u)*6) rgba(79,209,197,.18), inset 0 0 calc(var(--u)*4) rgba(255,255,255,.06);
+  }
+  .emblem::before {
+    content: ""; position: absolute; inset: 8%; border-radius: 50%;
+    border: calc(var(--u)*.22) dashed rgba(122,162,255,.35);
+  }
+  .emblem svg { width: 52%; height: 52%; color: #dff9f6; filter: drop-shadow(0 0 calc(var(--u)*1.5) rgba(79,209,197,.5)); }
+  .emblem .ring { position: absolute; inset: -7%; border-radius: 50%; border: 1px solid rgba(122,162,255,.22); }
+  .emblem .ring.r2 { inset: -15%; border-color: rgba(79,209,197,.12); }
+  footer {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: calc(var(--u)*1.6); border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: calc(var(--u)*1.1);
+  }
+  .nav-hint { display: flex; align-items: center; gap: calc(var(--u)*.9); color: var(--muted); font-size: calc(var(--u)*1.2); }
+  kbd {
+    font-family: ui-monospace, Consolas, monospace; font-size: calc(var(--u)*1.15); color: var(--text);
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    border-bottom-width: calc(var(--u)*.22); border-radius: calc(var(--u)*.55);
+    padding: calc(var(--u)*.28) calc(var(--u)*.8);
+  }
+  .neighbors { display: flex; align-items: center; gap: calc(var(--u)*.8); font-size: calc(var(--u)*1.15); color: var(--muted); }
+  .pill {
+    color: var(--text); background: rgba(122,162,255,.12);
+    border: 1px solid rgba(122,162,255,.28);
+    padding: calc(var(--u)*.4) calc(var(--u)*1.05); border-radius: 999px; font-weight: 600;
+  }
+  .foot-note { display: flex; align-items: center; gap: calc(var(--u)*.7); color: var(--muted); font-size: calc(var(--u)*1.15); }
+  .dot { width: calc(var(--u)*.65); height: calc(var(--u)*.65); border-radius: 50%; background: var(--accent); box-shadow: 0 0 calc(var(--u)*.9) var(--accent); }
+  @media (max-aspect-ratio: 4/3) {
+    :root { --u: min(1.25vw, 1.6667vh); }
+    main { gap: calc(var(--u)*3); }
+  }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="glow a"></div>
+    <div class="glow b"></div>
+    <div class="grid-lines"></div>
+  </div>
+
+  <div class="card">
+    <header>
+      <div class="brand">
+        <span class="brand-mark">G</span>
+        <span>GRUB Carousel</span>
+      </div>
+      <span class="badge" id="default-badge" hidden>البطاقة الافتراضية</span>
+    </header>
+
+    <main>
+      <section>
+        <div class="eyebrow"><span class="dot"></span>بطاقة تجريبية جاهزة</div>
+        <h1>
+          <span>بطاقتي الأولى</span>
+          <span>My First Card</span>
+        </h1>
+        <p class="sub">
+          هذه بطاقة HTML مستقلة بالكامل — بدون أي ملفات خارجية.
+          جرّب التنقل بالأسهم، وغيّر عنوانها أو هدف الإقلاع من التطبيق.
+        </p>
+        <div class="chips">
+          <span class="chip">المقاس: <bdi dir="ltr" data-carousel-field="profile.label">—</bdi></span>
+          <span class="chip">الترتيب: <b><span data-carousel-field="position">1</span> / <span data-carousel-field="total">1</span></b></span>
+          <span class="chip">سابقاً: <b data-carousel-field="left.title">—</b></span>
+          <span class="chip">التالي: <b data-carousel-field="right.title">—</b></span>
+        </div>
+      </section>
+
+      <section class="emblem-wrap" aria-hidden="true">
+        <div class="emblem">
+          <span class="ring"></span>
+          <span class="ring r2"></span>
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="14" width="34" height="25" rx="6" stroke="currentColor" stroke-width="3"/>
+            <rect x="22" y="25" width="35" height="26" rx="6" fill="rgba(7,14,27,.72)" stroke="#7aa2ff" stroke-width="3"/>
+            <path d="M33 32l11 5-5.2 2.6L36 45l-3-13z" fill="currentColor"/>
+            <path d="M14 45h12M44 45h7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="nav-hint"><kbd>←</kbd><kbd>→</kbd> للتنقل بين البطاقات</div>
+      <div class="neighbors">
+        <span class="pill" data-carousel-field="left.title">—</span>
+        <span>أنت هنا</span>
+        <span class="pill" data-carousel-field="right.title">—</span>
+      </div>
+      <div class="foot-note"><kbd>Enter</kbd> إقلاع · <kbd>Esc</kbd> القائمة النصية</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var meta = window.CAROUSEL;
+      if (meta && meta.isDefault) {
+        var badge = document.getElementById('default-badge');
+        if (badge) badge.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>

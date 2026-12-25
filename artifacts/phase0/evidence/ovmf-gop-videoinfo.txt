@@ -1,0 +1,33 @@
+List of supported video modes:
+Legend: mask/position=red/green/blue/reserved
+Adapter `EFI GOP driver':
+  0x000 1280 x  800 x 32 (5120)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x001  640 x  480 x 32 (2560)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x002  800 x  480 x 32 (3200)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x003  800 x  600 x 32 (3200)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x004  832 x  624 x 32 (3328)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x005  960 x  640 x 32 (3840)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x006 1024 x  600 x 32 (4096)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x007 1024 x  768 x 32 (4096)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x008 1152 x  864 x 32 (4608)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x009 1152 x  870 x 32 (4608)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x00a 1280 x  720 x 32 (5120)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x00b 1280 x  760 x 32 (5120)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x00c 1280 x  768 x 32 (5120)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x00d 1280 x  960 x 32 (5120)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x00e 1280 x 1024 x 32 (5120)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x00f 1360 x  768 x 32 (5440)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x010 1366 x  768 x 32 (5464)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x011 1400 x 1050 x 32 (5600)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x012 1440 x  900 x 32 (5760)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x013 1600 x  900 x 32 (6400)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x014 1600 x 1200 x 32 (6400)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x015 1680 x 1050 x 32 (6720)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x016 1920 x 1080 x 32 (7680)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x017 1920 x 1200 x 32 (7680)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x018 1920 x 1440 x 32 (7680)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x019 2000 x 2000 x 32 (8000)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x01a 2048 x 1536 x 32 (8192)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x01b 2048 x 2048 x 32 (8192)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x01c 2560 x 1440 x 32 (10240)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24
+  0x01d 2560 x 1600 x 32 (10240)  Direct color, mask: 8/8/8/8  pos: 16/8/0/24

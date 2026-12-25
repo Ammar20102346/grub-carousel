@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRUB Carousel — Bundle Preview</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #070b14; color: #e5edf8; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 40px clamp(20px, 4vw, 56px) 8px; }
+  h1 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 38px); letter-spacing: -0.02em; }
+  header p { margin: 0; color: #93a4bd; }
+  header code { background: #111a2b; border: 1px solid #22314b; border-radius: 6px; padding: 1px 6px; }
+  main { padding: 16px clamp(20px, 4vw, 56px) 64px; }
+  .profile { margin-top: 36px; }
+  .profile h2 { font-size: 20px; margin: 0 0 16px; }
+  .profile h2 span { color: #7d8fa8; font-weight: 400; font-size: 14px; margin-left: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 20px; }
+  .card { margin: 0; background: #0d1422; border: 1px solid #1c2940; border-radius: 14px; overflow: hidden; }
+  .card.is-default { border-color: #2b6cb0; box-shadow: 0 0 0 1px #2b6cb055, 0 12px 40px -24px #3b82f6; }
+  .card a { display: block; background: #050810; line-height: 0; }
+  .card img { width: 100%; height: auto; display: block; }
+  figcaption { padding: 12px 14px 14px; }
+  .title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+  .badge { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding: 1px 7px; border-radius: 999px; background: #173b66; color: #9ed0ff; vertical-align: 1px; }
+  .meta { color: #8ea1bb; font-size: 12.5px; overflow-wrap: anywhere; }
+  .meta code { color: #cfe2fb; background: #111a2b; border-radius: 5px; padding: 0 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GRUB Carousel — Bundle Preview</h1>
+  <p>3 card(s) · 4 profile(s) · default <code>arch</code> · timeout <code>10s</code> · bundle path <code>/EFI/Carousel/bundle</code></p>
+  <p>Open <code>manifest.txt</code> in each profile folder to inspect the generated GRUB manifests.</p>
+</header>
+<main>
+  <section class="profile">
+    <h2>2560 × 1440 <span>2560x1440</span></h2>
+    <div class="grid">
+      <figure class="card">
+        <a href="2560x1440/card-00-bios.png"><img src="2560x1440/card-00-bios.png" alt="UEFI Firmware card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">UEFI Firmware</div>
+          <div class="meta"><code>bios</code> · action <code>fwsetup</code></div>
+          <div class="meta">2560x1440/card-00-bios.png · 2560x1440 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="2560x1440/card-01-windows.png"><img src="2560x1440/card-01-windows.png" alt="Windows card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">Windows</div>
+          <div class="meta"><code>windows</code> · action <code>entry:card-1-target</code></div>
+          <div class="meta">2560x1440/card-01-windows.png · 2560x1440 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+      <figure class="card is-default">
+        <a href="2560x1440/card-02-arch.png"><img src="2560x1440/card-02-arch.png" alt="Arch Linux card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">Arch Linux <span class="badge">default</span></div>
+          <div class="meta"><code>arch</code> · action <code>entry:card-2-target</code></div>
+          <div class="meta">2560x1440/card-02-arch.png · 2560x1440 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="profile">
+    <h2>1920 × 1080 <span>1920x1080</span></h2>
+    <div class="grid">
+      <figure class="card">
+        <a href="1920x1080/card-00-bios.png"><img src="1920x1080/card-00-bios.png" alt="UEFI Firmware card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">UEFI Firmware</div>
+          <div class="meta"><code>bios</code> · action <code>fwsetup</code></div>
+          <div class="meta">1920x1080/card-00-bios.png · 1920x1080 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="1920x1080/card-01-windows.png"><img src="1920x1080/card-01-windows.png" alt="Windows card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">Windows</div>
+          <div class="meta"><code>windows</code> · action <code>entry:card-1-target</code></div>
+          <div class="meta">1920x1080/card-01-windows.png · 1920x1080 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+      <figure class="card is-default">
+        <a href="1920x1080/card-02-arch.png"><img src="1920x1080/card-02-arch.png" alt="Arch Linux card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">Arch Linux <span class="badge">default</span></div>
+          <div class="meta"><code>arch</code> · action <code>entry:card-2-target</code></div>
+          <div class="meta">1920x1080/card-02-arch.png · 1920x1080 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="profile">
+    <h2>1280 × 720 <span>1280x720</span></h2>
+    <div class="grid">
+      <figure class="card">
+        <a href="1280x720/card-00-bios.png"><img src="1280x720/card-00-bios.png" alt="UEFI Firmware card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">UEFI Firmware</div>
+          <div class="meta"><code>bios</code> · action <code>fwsetup</code></div>
+          <div class="meta">1280x720/card-00-bios.png · 1280x720 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="1280x720/card-01-windows.png"><img src="1280x720/card-01-windows.png" alt="Windows card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">Windows</div>
+          <div class="meta"><code>windows</code> · action <code>entry:card-1-target</code></div>
+          <div class="meta">1280x720/card-01-windows.png · 1280x720 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+      <figure class="card is-default">
+        <a href="1280x720/card-02-arch.png"><img src="1280x720/card-02-arch.png" alt="Arch Linux card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">Arch Linux <span class="badge">default</span></div>
+          <div class="meta"><code>arch</code> · action <code>entry:card-2-target</code></div>
+          <div class="meta">1280x720/card-02-arch.png · 1280x720 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="profile">
+    <h2>1024 × 768 <span>1024x768</span></h2>
+    <div class="grid">
+      <figure class="card">
+        <a href="1024x768/card-00-bios.png"><img src="1024x768/card-00-bios.png" alt="UEFI Firmware card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">UEFI Firmware</div>
+          <div class="meta"><code>bios</code> · action <code>fwsetup</code></div>
+          <div class="meta">1024x768/card-00-bios.png · 1024x768 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <a href="1024x768/card-01-windows.png"><img src="1024x768/card-01-windows.png" alt="Windows card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">Windows</div>
+          <div class="meta"><code>windows</code> · action <code>entry:card-1-target</code></div>
+          <div class="meta">1024x768/card-01-windows.png · 1024x768 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+      <figure class="card is-default">
+        <a href="1024x768/card-02-arch.png"><img src="1024x768/card-02-arch.png" alt="Arch Linux card" loading="lazy"></a>
+        <figcaption>
+          <div class="title">Arch Linux <span class="badge">default</span></div>
+          <div class="meta"><code>arch</code> · action <code>entry:card-2-target</code></div>
+          <div class="meta">1024x768/card-02-arch.png · 1024x768 8-bit RGB non-interlaced</div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>

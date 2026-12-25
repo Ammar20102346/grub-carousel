@@ -1,0 +1,83 @@
+{
+  "schema": "grub-carousel-build",
+  "version": 1,
+  "projectId": "sample-carousel",
+  "title": "GRUB Carousel Sample",
+  "buildId": "b-20261225074254-619f52d5",
+  "builtAt": "2026-12-25T07:42:54.859Z",
+  "payloadVersion": "0.3.0",
+  "efiSha256": "0ddfc25fb797110e32b31555e9c31544929dc404d42d3e08563d3c196bcc002a",
+  "defaultCardId": "arch",
+  "timeoutSeconds": 10,
+  "profiles": [
+    "2560x1440",
+    "1920x1080",
+    "1280x720",
+    "1024x768"
+  ],
+  "cards": [
+    {
+      "index": 0,
+      "id": "bios",
+      "title": "UEFI Firmware",
+      "sourceType": "html",
+      "action": "fwsetup",
+      "bootTarget": {
+        "kind": "firmware-setup",
+        "label": "UEFI Firmware Setup"
+      }
+    },
+    {
+      "index": 1,
+      "id": "windows",
+      "title": "Windows",
+      "sourceType": "html",
+      "action": "entry:card-1-target",
+      "bootTarget": {
+        "kind": "efi",
+        "category": "windows",
+        "label": "Windows Boot Manager",
+        "efiPath": "/EFI/Microsoft/Boot/bootmgfw.efi",
+        "fsUuid": null
+      }
+    },
+    {
+      "index": 2,
+      "id": "arch",
+      "title": "Arch Linux",
+      "sourceType": "html",
+      "action": "entry:card-2-target",
+      "bootTarget": {
+        "kind": "efi",
+        "category": "linux",
+        "label": "Arch Linux",
+        "efiPath": "/EFI/Linux/arch-linux.efi",
+        "fsUuid": null
+      }
+    }
+  ],
+  "grubCfgSha256": "769f7e598c7dd7f4f33f8131728317a259449eae89344c6766e98e05d8856d06",
+  "originalCfgSha256": "134871ba5bf834c85cd2ecd6d15560969b17e470cf62a0bc954d222d85eba937",
+  "files": {
+    "GRUBX64.EFI": "0ddfc25fb797110e32b31555e9c31544929dc404d42d3e08563d3c196bcc002a",
+    "bundle/1024x768/card-00-bios.png": "9bf5af2fd8e6e1af95dbd364efa8e49f64cf47296764e23b8cbc24d569fcd881",
+    "bundle/1024x768/card-01-windows.png": "0d489cfb303aa5f8ea6c6fc4a1d580250dd1faac104de85a191e81857fd31405",
+    "bundle/1024x768/card-02-arch.png": "98ad3845ddb3f42a51061da567043b3a7270cfcbaf804e5b973ccd186f3463e0",
+    "bundle/1024x768/manifest.txt": "9133a5340bac9935c053edc856771e03716f2441f3f9a111c196dccc1bdb0c6b",
+    "bundle/1280x720/card-00-bios.png": "6a8e1c3459afb0f8922a76375342ac30ef1f83636cd254c3f6fcfac4957c845a",
+    "bundle/1280x720/card-01-windows.png": "5aba3196bc8ee711f429049c636154c83ea87a7401ac4a120950cf7eccc8ea60",
+    "bundle/1280x720/card-02-arch.png": "be61580effaa0cf8ef95948671e9069990cb1f034a7a7eab986cd97f75867ef1",
+    "bundle/1280x720/manifest.txt": "3750f520e7722812bc4b07d5bd604f09f1fb3fab85c820cb724d0de654479ac7",
+    "bundle/1920x1080/card-00-bios.png": "79e7cc1c8c99e782b3c7948e4aee913702215ff003b03f03e51683d787ee4853",
+    "bundle/1920x1080/card-01-windows.png": "7a81d010f7120ab4de54903d4c9ecdb68c2844410a317997fd939f5a048c69ef",
+    "bundle/1920x1080/card-02-arch.png": "509b33a22edb492920ebae8e6b1deae36a6c40431564ba1bed21e6976dd2ab57",
+    "bundle/1920x1080/manifest.txt": "1d5a2314a7188f0f94ce691373f887a0dc3fba34d71c1fe2bd6c23fc724a5fa7",
+    "bundle/2560x1440/card-00-bios.png": "b0f86a7c7318eaa07b5df322571c43a6f29f1eaad586cf27626c48d6131097d3",
+    "bundle/2560x1440/card-01-windows.png": "ba5492672c4467830e976f797c0adbfeeeafa47b3b0e2b75be7e4b4dd00c9cd7",
+    "bundle/2560x1440/card-02-arch.png": "a36753d4d73c6b7a7361126165f21fef6254054205448760774d142cb104842c",
+    "bundle/2560x1440/manifest.txt": "8f39d71ab6084bd5bd45e880a4246a253fc5cef8cb2a7fbfb1162634bcbde40c",
+    "bundle/preview.html": "ec5d25c5ac090a7284068614f11183787df4c5c9ce351d078d6ffca01d7834e5",
+    "grub.cfg": "769f7e598c7dd7f4f33f8131728317a259449eae89344c6766e98e05d8856d06",
+    "original.cfg": "134871ba5bf834c85cd2ecd6d15560969b17e470cf62a0bc954d222d85eba937"
+  }
+}

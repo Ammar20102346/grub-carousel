@@ -1,0 +1,58 @@
+{
+  "schema": "grub-carousel-project",
+  "version": 1,
+  "id": "sample-carousel",
+  "title": "GRUB Carousel Sample",
+  "cards": [
+    {
+      "id": "bios",
+      "sourceType": "html",
+      "source": "../generator/examples/pages/bios.html",
+      "title": "UEFI Firmware",
+      "bootTarget": { "kind": "firmware-setup" },
+      "image": null
+    },
+    {
+      "id": "windows",
+      "sourceType": "html",
+      "source": "../generator/examples/pages/windows.html",
+      "title": "Windows",
+      "bootTarget": {
+        "kind": "efi",
+        "category": "windows",
+        "label": "Windows Boot Manager",
+        "efiPath": "/EFI/Microsoft/Boot/bootmgfw.efi",
+        "fsUuid": null
+      },
+      "image": null
+    },
+    {
+      "id": "arch",
+      "sourceType": "html",
+      "source": "../generator/examples/pages/arch.html",
+      "title": "Arch Linux",
+      "bootTarget": {
+        "kind": "efi",
+        "category": "linux",
+        "label": "Arch Linux",
+        "efiPath": "/EFI/Linux/arch-linux.efi",
+        "fsUuid": null
+      },
+      "image": null
+    }
+  ],
+  "defaultCardId": "arch",
+  "timeout": { "enabled": true, "seconds": 10 },
+  "profiles": {
+    "source": "manual",
+    "native": [2560, 1440],
+    "items": [
+      [2560, 1440],
+      [1920, 1080],
+      [1280, 720],
+      [1024, 768]
+    ]
+  },
+  "advanced": { "allowNetwork": false, "waitMs": 0, "animations": "disabled" },
+  "generated": null
+}
