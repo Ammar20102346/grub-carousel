@@ -71,6 +71,8 @@ sudo grub-carousel install carousel-xxxxxxxx   # تثبيت دائم كخيار 
 
 ### حزمة مستقلة (بدون Node أو GRUB على جهاز المستخدم)
 
+ما تبغى تبنيها بنفسك؟ حمّل الحزمة الجاهزة (`grub-carousel-0.3.0-x86_64.tar.zst` + `.sha256`) من [Releases](https://github.com/Ammar20102346/grub-carousel/releases)، أو ابنِها محلياً:
+
 ```bash
 scripts/build-release.sh
 artifacts/release/grub-carousel-0.3.0-x86_64/grub-carousel

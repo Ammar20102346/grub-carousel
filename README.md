@@ -3,6 +3,7 @@
 **English** | [العربية](README.ar.md)
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Ammar20102346/grub-carousel?label=release)](https://github.com/Ammar20102346/grub-carousel/releases)
 [![GRUB](https://img.shields.io/badge/GRUB-2.14%20UEFI-6DB33F)](https://www.gnu.org/software/grub/)
 [![Platform](https://img.shields.io/badge/platform-x86__64%20UEFI-lightgrey)](#)
 [![Node](https://img.shields.io/badge/Node-%E2%89%A520-339933?logo=node.js&logoColor=white)](https://nodejs.org)
@@ -70,6 +71,8 @@ sudo grub-carousel install carousel-xxxxxxxx   # install permanently as the firs
 ```
 
 ### Standalone package (no Node or GRUB needed on the user's machine)
+
+Don't want to build it yourself? Download the prebuilt offline package (`grub-carousel-0.3.0-x86_64.tar.zst` + `.sha256`) from [Releases](https://github.com/Ammar20102346/grub-carousel/releases), or build it locally:
 
 ```bash
 scripts/build-release.sh
