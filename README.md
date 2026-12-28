@@ -114,28 +114,24 @@ Full details (project model, security model, installer semantics, packaging, tes
 
 ## Status
 
-
-- **Phase 0 — GRUB feasibility spike:** passed in QEMU + OVMF (`20/20` tests,
-  `artifacts/phase0/test-report.txt`). See [`docs/phase0.md`](docs/phase0.md).
+- **Phase 0 — GRUB feasibility spike:** GRUB module, navigation, boot targets,
+  timeout and fallback menu implemented and covered by the Phase 0 QEMU/OVMF
+  suite (`20` tests). See [`docs/phase0.md`](docs/phase0.md).
 - **Phase 1 — HTML/CSS card generator (`carousel-gen`):** implemented and
-  verified (`11/11` tests including a real QEMU/OVMF boot,
-  `artifacts/phase1/test-report.txt`). See [`docs/phase1.md`](docs/phase1.md).
-- **Local builder — simplified release flow:** implemented and covered by
-  `13/13` automated tests (`scripts/run-local-builder-tests.sh`,
-  `artifacts/local-builder/`): loopback browser app with per-launch token,
+  covered by the Phase 1 suite (`11` tests including QEMU/OVMF boots). See
+  [`docs/phase1.md`](docs/phase1.md).
+- **Local builder — simplified release flow:** implemented and covered by the
+  local-builder suite: loopback browser app with per-launch token,
   drag-and-drop/folder/ZIP/image import, manual boot-target assignment,
   native-first display profile planner with fallbacks, image upscaling
-  guards, generated manifests + dynamic `grub.cfg`/`original.cfg`, image and
-  browser UI tests, transactional `try` / `install` / `status` / `uninstall`
-  installer with Secure Boot preflight + rollback, two QEMU/OVMF boot runs
-  (dynamic modes, GOP fallback, generated-entry chainload, Esc menu), and the
-  offline standalone package. See [`docs/local-builder.md`](docs/local-builder.md).
-- **Earlier test UEFI boot entry:** was verified on the laptop with Secure
-  Boot enabled at native **2560×1440** (the Arch UKI chainload from the
-  carousel works); its design notes and hardware findings remain in
-  [`docs/boot-entry.md`](docs/boot-entry.md). The launcher/installer surface
-  is now the simplified `grub-carousel try|install|status|uninstall` flow
-  documented in [`docs/local-builder.md`](docs/local-builder.md).
+  guards, generated manifests + dynamic `grub.cfg`/`original.cfg`, browser UI
+  tests, transactional `try` / `install` / `status` / `uninstall` installer
+  with Secure Boot preflight + rollback, QEMU/OVMF boot runs, and the offline
+  standalone package. See [`docs/local-builder.md`](docs/local-builder.md).
+- **UEFI boot entry:** `grub-carousel try|install|status|uninstall` is the
+  supported installer flow ([`docs/local-builder.md`](docs/local-builder.md));
+  Secure Boot design notes and hardware findings are in
+  [`docs/boot-entry.md`](docs/boot-entry.md).
 
 ![GRUB showing a generated Arch card in QEMU](artifacts/phase1/evidence/qemu-arch.png)
 
@@ -303,7 +299,7 @@ entry can be installed next to the existing bootloader (nothing else on the ESP
 or boot order is changed):
 
 ```bash
-cd /home/ammar/Projects/grub-carousel
+cd grub-carousel
 
 # Release build step: builds the prebuilt payload template
 # (artifacts/payload/GRUBX64.EFI) and compiles the sample project to
@@ -340,16 +336,15 @@ project ID. The sample project lives at `boot-entry/sample-project.json`
   Firmware Setup, Restart, Shut Down); `q`/`Q` shutdown. If no key is pressed
   for the configured timeout (10 seconds in the sample), the default card is
   executed automatically; navigation resets the timer.
-- **Real-hardware display note:** on the test laptop (NVIDIA RTX 5060 GOP +
-  AMI firmware), stock `efi_gop` Blt did not present frames, and EFI console
-  output after switching GOP mode made the firmware console reclaim the
-  display (showing only the top-left 1024×768 region of the card stretched
+- **Display note:** on some firmware (for example certain NVIDIA/AMI GOP
+  implementations), stock `efi_gop` Blt does not present frames, and EFI
+  console output after switching GOP mode can make the firmware console
+  reclaim the display (showing only the top-left region of the card stretched
   across the screen). The boot-entry payload writes the shadow framebuffer
   directly to GOP memory and runs carousel silently (no `--verbose`, no
-  console output after mode selection), which displays the full **native
-  2560×1440** card; 1920×1080, 1280×720 and 1024×768 profiles remain fallbacks.
-  Do not enable `--verbose` for the real boot entry. See
-  `docs/boot-entry.md`.
+  console output after mode selection), which displays the full native card;
+  the lower profiles remain fallbacks. Do not enable `--verbose` for the real
+  boot entry. See `docs/boot-entry.md`.
 - The installer surface is now the simplified transaction backend
   (`scripts/install-boot-entry.sh`, dispatched by `./grub-carousel`):
   `try <id>` appends the Carousel entry as non-default and sets `BootNext` for
@@ -367,74 +362,30 @@ project ID. The sample project lives at `boot-entry/sample-project.json`
   OS loaders (firmware still verifies the chainloaded PE images). If Secure
   Boot is enabled and supported signing is unavailable, the installer stops
   before modifying the ESP or firmware entries; it never disables Secure Boot
-  or enrolls keys. Verified in QEMU/OVMF and mocked-root installer tests; real
-  Secure Boot hardware evidence is in `docs/boot-entry.md`.
+  or enrolls keys. Covered by QEMU/OVMF and mocked-root installer tests; see
+  `docs/boot-entry.md` for Secure Boot notes.
 
 Details, security notes, evidence and caveats: [`docs/boot-entry.md`](docs/boot-entry.md).
 
-## What is verified
+## Tests and coverage
 
-Phase 0 runtime (GRUB 2.14 module built against the exact pinned tree):
-
-- GOP display-profile selection at **2560×1440**, **1920×1080**, **1024×768**
-  with fallback and clear no-mode diagnostics.
-- Full-screen PNG card display, circular `←`/`→` navigation (1, 2, 3, 8
-  cards), default card by id, unknown keys ignored, optional timeout that
-  resets on navigation.
-- `Enter` actions: existing menu entry by id (`entry:<id>`), `fwsetup`
-  (`--is-supported` check + real OVMF hand-off), `halt` (`q`/`Q` power off).
-- `Esc` restores the text console and opens the functional original menu;
-  failure paths (missing/corrupt PNGs, wrong dimensions, bad manifests,
-  missing entries, missing `halt`, unsupported modes) fall back safely with
-  diagnostics instead of blank screens/reboot loops.
-- Chainloader semantics proven: module performs the explicit `boot` step after
-  `chainloader`; tested by booting a standalone EFI app.
-
-Phase 1 generator:
-
-- Renders arbitrary local/URL pages at exact profiles; verified pixel colors,
-  external local assets, HTTP dev server, fonts/Arabic, readiness promise,
-  `--wait-ms`, metadata + field binding, per-profile pages, stale cleanup.
-- Blocks external network by default with clear diagnostics; deterministic
-  output (identical SHA-256 on repeated renders); config/CLI validation errors.
-- Full example bundle: 9 PNGs + 3 manifests + preview; manifests expected
-  lines verified.
-- QEMU + OVMF boot of the generated bundle: framebuffer **pixel-identical**
-  (match fraction `1.0`) to generated cards for Arch → BIOS → Windows → BIOS;
-  `Esc` restores the 1280×800 original menu.
-
-Local builder (new):
-
-- Display-profile planning from DRM/EDID/modes with browser fallback and
-  deduplicated fallbacks; manual correction; `--modes` order verified in QEMU.
-- Image header inspection (PNG/JPEG/WebP), upscale refusal/allow/exclude
-  policy, contain composition (no stretch/crop) with neutral/blur backgrounds,
-  exact-size RGB8 non-interlaced PNG validation.
-- Versioned `project.json` validation + generated manifests/`grub.cfg`/
-  `original.cfg`, UUID-first/file-fallback target entries, escaping and
-  path/UUID validation, `build-info.json` checksums.
-- ZIP/path traversal/symlink/bomb/limits rejection and HTML dependency
-  analysis; standalone HTML missing-asset message.
-- Loopback server security (127.0.0.1 binding, token auth, cookie flags,
-  CSP/headers/no CORS, Host/Origin checks) plus full API workflow (folder/ZIP/
-  image imports, page selection, thumbnails, profile planning, job progress/
-  failures per card+profile, generation, preview PNG API).
-- Real Chromium UI walkthrough (folder upload, page picker, titles, targets
-  incl. custom EFI, default, reorder, timeout disable, detection panel,
-  generation, preview arrows/tabs/keyboard, ready commands + copy feedback).
-- Transactional installer tests: try/refresh/install semantics, BootNext
-  conflict refusal, unrelated order/BootNext preservation, uninstall
-  ownership, Secure Boot preflight no-op, signing/order/create failure
-  rollback, journal recovery, checksum/project validation, ESP detection.
-- Two additional QEMU/OVMF boots of generated projects: dynamic native-first
-  modes, GOP fallback when first profile is unsupported, Enter chainload of a
-  real EFI test app through a generated target entry, Esc to generated menu.
-- Standalone release package staged and launched with only its bundled Node
-  runtime, pinned Playwright/Chromium and prebuilt EFI template to import,
-  generate, preview and verify payload SHA-256 offline.
-- Bundled Arabic sample card (`examples/my-first-card.html`) laid out cleanly
-  at all four profiles (no RTL horizontal overflow/clipping), with a rendered
-  PNG regression check for the right-edge brand tile and padding.
+- **Phase 0 runtime** (`scripts/run-phase0-tests.sh`): GOP display-profile
+  selection with fallbacks and no-mode diagnostics; full-screen PNG cards and
+  circular navigation; default card by id and timeout reset on navigation;
+  `entry:<id>`, `fwsetup` and `halt` actions; `Esc` fallback to the original
+  menu; diagnostics for bad manifests/images; chainloader hand-off.
+- **Phase 1 generator** (`scripts/run-phase1-tests.sh`): rendering arbitrary
+  local/URL pages at exact profiles; local assets, HTTP dev server, fonts and
+  Arabic text; readiness promise, `--wait-ms`, metadata/field binding,
+  per-profile pages and stale cleanup; network blocking, deterministic output
+  and config/CLI validation; QEMU/OVMF boot of the generated bundle.
+- **Local builder** (`scripts/run-local-builder-tests.sh`): DRM/EDID/browser
+  profile planning and manual correction; image inspection, upscale policy and
+  contain composition; project validation, manifests/configs and checksums;
+  ZIP/import safety and HTML dependency analysis; loopback server security and
+  API workflow; Chromium UI walkthrough; transactional installer semantics,
+  rollback and journal recovery; generated-project QEMU boots; offline
+  standalone package; RTL sample-card regression check.
 
 ## Layout
 
@@ -499,10 +450,9 @@ artifacts/boot-entry/          Boot-entry test report + evidence screenshots
 artifacts/local-builder/       Local-builder test runs, UI/QEMU screenshots
 ```
 
-`.tools/` holds locally extracted Arch packages for QEMU 11.2.0 / OVMF
-`edk2-ovmf 202611-1` / mtools 4.0.50, plus the local Playwright package
-(`.tools/generator`) and Chromium headless shell (`.tools/ms-playwright`,
-Chrome Headless Shell 161.0.8219.4 / revision 1260). No root is required.
+`.tools/` holds the locally provisioned test and rendering tools (QEMU/OVMF,
+mtools, Playwright and Chromium headless shell) created by the setup scripts.
+No root is required.
 
 ## Reproduce
 
@@ -537,10 +487,10 @@ scripts/run-local-builder-tests.sh
 scripts/build-release.sh
 ```
 
-Requirements: Arch Linux userland, `gcc`, `make`, `bison`, `flex`, `autoconf`,
-`node` ≥ 20 + `npm`, `python3` + Pillow, `sfdisk`, `bsdtar`, KVM access
-(`/dev/kvm`), and internet access once for tool/browser provisioning. No root
-is required.
+Requirements: Arch Linux or a similar distribution, `gcc`, `make`, `bison`,
+`flex`, `autoconf`, `node` ≥ 20 + `npm`, `python3` + Pillow, `sfdisk`,
+`bsdtar`, KVM access (`/dev/kvm`), and internet access once for tool/browser
+provisioning. No root is required.
 
 ## Phase 0 runtime interface (manifest reference)
 
@@ -604,11 +554,11 @@ shows the original menu.
   optional size tuning, long navigation/memory-leak tests. The generator still
   emits only fields the Phase 0 module accepts; builds are instead
   checksummed in `build-info.json` and verified by the installer/preview.
-- **Real-hardware validation:** native QHD GOP/EDID on the actual target
-  machines, real Arch/Windows boots through generated target entries, firmware
-  setup hand-off, power-off/ACPI behavior, BitLocker recovery with a real key,
-  and multi-distribution ESP layouts. Automated evidence is QEMU/OVMF plus
-  mocked firmware tools; the earlier laptop hardware findings are in
+- **Real-hardware validation:** native QHD GOP/EDID on target machines, real
+  Arch/Windows boots through generated target entries, firmware setup
+  hand-off, power-off/ACPI behavior, BitLocker recovery with a real key, and
+  multi-distribution ESP layouts. Automated coverage is QEMU/OVMF plus mocked
+  firmware tools; hardware-specific notes are in
   [`docs/boot-entry.md`](docs/boot-entry.md).
 - **Compatibility boundary:** x86_64 UEFI only; no Legacy BIOS/ARM; GRUB
   Carousel chainloads existing distribution/OS loaders or UKIs and does not

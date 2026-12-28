@@ -114,10 +114,10 @@ scripts/run-phase0-tests.sh          # 20 اختباراً لوقت تشغيل G
 
 ## الحالة (Status)
 
-- **Phase 0 — وقت تشغيل GRUB:** نجحت **20/20** اختباراً في QEMU + OVMF (عرض البطاقات، التنقل، الأهداف، المؤقت، الفشل الآمن والرجوع للقائمة النصية). التفاصيل: [`docs/phase0.md`](docs/phase0.md).
-- **Phase 1 — مولّد البطاقات `carousel-gen`:** نجحت **11/11** اختباراً بما فيها إقلاع QEMU/OVMF حقيقي، مع التحقق من تطابق البكسل. التفاصيل: [`docs/phase1.md`](docs/phase1.md).
-- **التطبيق المحلي (Local builder):** نجحت **13/13** اختباراً: تخطيط المقاسات، الصور ومنع التكبير الصامت، توليد GRUB والـ manifests، أمان ZIP والاستيراد، أمان السيرفر المحلي ومسار API كامل، واجهة Chromium حقيقية، المثبّت (try/install/status/uninstall + Secure Boot + rollback + journal)، إقلاعان QEMU/OVMF بحمولة مولّدة، الحزمة المستقلة offline، واختبار انحدار للبطاقة العربية (RTL).
-- **العتاد الحقيقي:** البطاقة جُرّبت على لابتوب حقيقي مع Secure Boot مفعّل بدقة أصلية **2560×1440** ونجح chainload لـ Arch UKI. ملاحظات العتاد (خصوصاً NVIDIA/AMI GOP) في [`docs/boot-entry.md`](docs/boot-entry.md). التحقق النهائي على أجهزة وتوزيعات أخرى ما زال مطلوباً.
+- **Phase 0 — وقت تشغيل GRUB:** وحدة GRUB والتنقل والأهداف والمؤقت والقائمة الاحتياطية مطبّقة ومغطّاة باختبارات QEMU + OVMF. التفاصيل: [`docs/phase0.md`](docs/phase0.md).
+- **Phase 1 — مولّد البطاقات `carousel-gen`:** مطبّق ومغطّى باختبارات QEMU/OVMF. التفاصيل: [`docs/phase1.md`](docs/phase1.md).
+- **التطبيق المحلي (Local builder):** مطبّق ومغطّى باختبارات `scripts/run-local-builder-tests.sh`: تخطيط المقاسات، الصور ومنع التكبير الصامت، توليد GRUB والـ manifests، أمان ZIP والاستيراد، أمان السيرفر المحلي ومسار API كامل، واجهة Chromium، المثبّت (try/install/status/uninstall + Secure Boot + rollback + journal)، إقلاع QEMU/OVMF بحمولة مولّدة، الحزمة المستقلة offline، واختبار البطاقة العربية (RTL). التفاصيل: [`docs/local-builder.md`](docs/local-builder.md).
+- **إدخال إقلاع UEFI:** أوامر `grub-carousel try|install|status|uninstall` هي الواجهة المدعومة، وملاحظات Secure Boot والعتاد في [`docs/boot-entry.md`](docs/boot-entry.md).
 
 ## تفاصيل إضافية عن التطبيق المحلي
 
@@ -196,7 +196,7 @@ third_party/                   أرشيف GRUB 2.14 المثبّت + sha256 + si
 
 - **BitLocker:** جهّز مفتاح الاسترداد قبل أول تجربة لمسار إقلاع Windows.
 - **Secure Boot:** الحمولة غير موقّعة في المستودع؛ المثبّت يوقّعها بمفتاح `sbctl` db الموجود لديك (أو `sbsign`). لا يعطّل Secure Boot ولا يسجّل مفاتيح، والفيرموير يبقى يتحقق من صور الإقلاع المتسلسلة. إذا Secure Boot مفعّل والتوقيع غير متاح يتوقف المثبّت قبل أي تعديل.
-- **ملاحظة عتاد حقيقي (NVIDIA/AMI):** على بعض الفيرموير لا تعرض `efi_gop` الإطارات عبر Blt؛ الحمولة تستخدم باتش الكتابة المباشرة إلى framebuffer وتشغّل الكاروسيل بصمت (بدون `--verbose`). التفاصيل في [`docs/boot-entry.md`](docs/boot-entry.md).
+- **ملاحظة عتاد (مثل بعض تعريفات NVIDIA/AMI GOP):** على بعض الفيرموير لا تعرض `efi_gop` الإطارات عبر Blt؛ الحمولة تستخدم باتش الكتابة المباشرة إلى framebuffer وتشغّل الكاروسيل بصمت (بدون `--verbose`). التفاصيل في [`docs/boot-entry.md`](docs/boot-entry.md).
 - **`Esc` والفشل:** أي فشل في عرض البطاقة أو تنفيذ الهدف يعيدك للقائمة النصية المولّدة دون حلقة إقلاع أو شاشة سوداء.
 - **حدود المنصة:** x86_64 UEFI فقط؛ لا Legacy BIOS ولا ARM؛ لا يفكّك أنظمة التشغيل ولا يعيد إنتاج إعدادات kernel/initramfs الخاصة بالتوزيعات، بل يعمل chainload لمحمّلاتها/UKI؛ مشاريع الويب الثابتة فقط في واجهة المتصفح.
 - **التوثيق الكامل:** [`docs/local-builder.md`](docs/local-builder.md) (بالإنجليزية) — نموذج المشروع، الأمان، المثبّت، الحزم، الاختبارات، والتحقق على العتاد.
