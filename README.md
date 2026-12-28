@@ -2,9 +2,18 @@
 
 **English** | [العربية](README.ar.md)
 
+[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
+[![GRUB](https://img.shields.io/badge/GRUB-2.14%20UEFI-6DB33F)](https://www.gnu.org/software/grub/)
+[![Platform](https://img.shields.io/badge/platform-x86__64%20UEFI-lightgrey)](#)
+[![Node](https://img.shields.io/badge/Node-%E2%89%A520-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+
 ## What does this project do?
 
 **GRUB Carousel** turns HTML pages, project folders, ZIP archives and images into **PNG boot cards** shown as a graphical menu inside **GRUB UEFI**:
+
+| Local builder — add cards | Builder — ready to boot | Inside GRUB UEFI (QEMU) |
+| --- | --- | --- |
+| <img src="docs/screenshots/builder-add-cards.png" width="280" alt="Local builder: add cards"> | <img src="docs/screenshots/builder-ready.png" width="280" alt="Local builder: ready with try/install commands"> | <img src="artifacts/phase1/evidence/1080p-arch.png" width="280" alt="Generated Arch Linux card running in GRUB UEFI under QEMU"> |
 
 - The builder is a local browser app where you drag and drop files, preview cards, edit titles and reorder cards.
 - For every card you manually choose a **boot target**: a Linux distribution's existing EFI loader or UKI, Windows Boot Manager, a custom ESP-relative EFI path, UEFI Firmware Setup, Restart, or Shut Down. Targets are never assigned automatically.
@@ -564,3 +573,13 @@ shows the original menu.
   Carousel chainloads existing distribution/OS loaders or UKIs and does not
   reproduce their kernel/initramfs/root configuration. Static web projects
   only in the browser app (no automatic npm/dev-server/framework builds).
+
+## License
+
+GRUB Carousel is licensed under **GPL-3.0-only** (see [`LICENSE`](LICENSE)). The pinned GRUB 2.14 sources under `third_party/` are distributed under their own GPL-3.0-or-later license.
+
+## Related projects
+
+- **[Aster Shell](https://github.com/Ammar20102346/aster-shell)** — Rust + GTK4 Wayland desktop shell for Hyprland.
+- **[clipvault](https://github.com/Ammar20102346/clipvault)** — Wayland clipboard history manager in Rust.
+- **[n](https://github.com/Ammar20102346/n-notes)** — terminal notes and tasks with SQLite FTS5 search and static HTML export.

@@ -2,9 +2,18 @@
 
 [English](README.md) | **العربية**
 
+[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
+[![GRUB](https://img.shields.io/badge/GRUB-2.14%20UEFI-6DB33F)](https://www.gnu.org/software/grub/)
+[![Platform](https://img.shields.io/badge/platform-x86__64%20UEFI-lightgrey)](#)
+[![Node](https://img.shields.io/badge/Node-%E2%89%A520-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+
 ## شو يعمل هذا المشروع؟
 
 **GRUB Carousel** يحوّل صفحات HTML والمجلدات وملفات ZIP والصور إلى **بطاقات PNG** تظهر كقائمة إقلاع رسومية داخل **GRUB UEFI**:
+
+| الواجهة المحلية — إضافة البطاقات | الواجهة — جاهز للإقلاع | داخل GRUB UEFI (QEMU) |
+| --- | --- | --- |
+| <img src="docs/screenshots/builder-add-cards.png" width="280" alt="الواجهة المحلية: إضافة البطاقات"> | <img src="docs/screenshots/builder-ready.png" width="280" alt="الواجهة المحلية: جاهز مع أوامر التجربة والتثبيت"> | <img src="artifacts/phase1/evidence/1080p-arch.png" width="280" alt="بطاقة Arch Linux المولّدة تعمل داخل GRUB UEFI في QEMU"> |
 
 - الواجهة عبارة عن تطبيق محلي يفتح في متصفحك، تختار فيه الملفات وتسحبها وتعاين البطاقات وتعدّل عناوينها وترتيبها.
 - لكل بطاقة تختار **هدف إقلاع** يدوياً: توزيعة Linux عبر محمّل EFI الموجود عندها أو UKI، أو Windows Boot Manager، أو مسار EFI مخصص، أو UEFI Firmware Setup، أو Restart، أو Shut Down.
@@ -200,3 +209,13 @@ third_party/                   أرشيف GRUB 2.14 المثبّت + sha256 + si
 - **`Esc` والفشل:** أي فشل في عرض البطاقة أو تنفيذ الهدف يعيدك للقائمة النصية المولّدة دون حلقة إقلاع أو شاشة سوداء.
 - **حدود المنصة:** x86_64 UEFI فقط؛ لا Legacy BIOS ولا ARM؛ لا يفكّك أنظمة التشغيل ولا يعيد إنتاج إعدادات kernel/initramfs الخاصة بالتوزيعات، بل يعمل chainload لمحمّلاتها/UKI؛ مشاريع الويب الثابتة فقط في واجهة المتصفح.
 - **التوثيق الكامل:** [`docs/local-builder.md`](docs/local-builder.md) (بالإنجليزية) — نموذج المشروع، الأمان، المثبّت، الحزم، الاختبارات، والتحقق على العتاد.
+
+## الترخيص
+
+GRUB Carousel مرخّص تحت **GPL-3.0-only** (انظر [`LICENSE`](LICENSE)). ملفات GRUB 2.14 المثبّتة تحت `third_party/` موزّعة تحت ترخيص GPL-3.0-or-later الخاص بها.
+
+## مشاريع ذات صلة
+
+- **[Aster Shell](https://github.com/Ammar20102346/aster-shell)** — قشرة سطح مكتب Wayland مكتوبة بـ Rust + GTK4 لـ Hyprland.
+- **[clipvault](https://github.com/Ammar20102346/clipvault)** — مدير سجل حافظة Wayland مكتوب بـ Rust.
+- **[n](https://github.com/Ammar20102346/n-notes)** — ملاحظات ومهام من الطرفية مع بحث SQLite FTS5 وتصدير HTML ثابت.
